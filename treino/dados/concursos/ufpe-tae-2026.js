@@ -11,6 +11,7 @@ registrarConcurso({
 "areas": ["biologo"],
 "cargos": [{"id": "biologo", "nome": "Biólogo", "area": "biologo"}],
 "link": "https://www.fadeconcursos.org.br/concursoufpe2026",
+"apostilas": "https://www.gizegabarito.com.br/estudar/ufpe-tae-2026/",
 "inscricoes": {"inicio": "2026-08-12", "fim": "2026-09-08"},
 "prova": "2027-01-24",
 "duracao": 240,

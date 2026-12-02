@@ -1,0 +1,27 @@
+/* Processo seletivo do IBGE para Recenseador do 12º Censo Agropecuário, Florestal e Aquícola (Edital 03/2026, Cesgranrio; prova em 31/01/2027): sem questões próprias; o simulado é montado com o banco (Português 15, Matemática 15 e 30 de conhecimentos técnicos), cada questão valendo 1 ponto, com corte de 18 pontos e eliminação de quem zerar uma disciplina. Gerado por ferramentas-mulder/geradores/montar_ibge.py */
+registrarConcurso({
+"id": "ibge-censo-agro-2026",
+"nome": "IBGE 2026: Recenseador do Censo Agropecuário",
+"orgao": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+"cargo": "Recenseador",
+"banca": "Cesgranrio",
+"ano": 2026,
+"formato": "me",
+"pontuacao": "acertos",
+"areas": ["recenseador"],
+"cargos": [{"id": "recenseador", "nome": "Recenseador", "area": "recenseador"}],
+"link": "https://www.cesgranrio.org.br/",
+"apostilas": "https://www.gizegabarito.com.br/estudar/ibge-censo-agro-2026/",
+"inscricoes": {"inicio": "2026-11-06", "fim": "2026-11-25"},
+"prova": "2027-01-31",
+"duracao": 240,
+"discursiva": false,
+"estrutura": {"gerais": 30, "especificas": 30},
+"pesos": {"gerais": 1, "especificas": 1},
+"minimos": {"total": 18},
+"zeroElimina": true,
+"materiasGerais": ["Língua Portuguesa (fundamental)", "Matemática (fundamental)"],
+"distribuicao": {"Língua Portuguesa (fundamental)": 15, "Matemática (fundamental)": 15},
+"textos": {},
+"questoes": []
+});

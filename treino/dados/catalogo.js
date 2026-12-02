@@ -46,7 +46,9 @@ window.CATALOGO = {
     { id: 'matematica', nome: 'Matemática' },
     { id: 'ciencias', nome: 'Ciências', detalhe: 'Anos finais do fundamental' },
     { id: 'biologia', nome: 'Biologia' },
-    { id: 'biologo', nome: 'Biólogo', detalhe: 'Bacharelado: concursos de nível superior' },
+    // grupo 'outros': aparece na aba "Outros cargos" da escolha do foco (fora da licenciatura)
+    { id: 'biologo', nome: 'Biólogo', detalhe: 'Bacharelado: concursos de nível superior', grupo: 'outros' },
+    { id: 'recenseador', nome: 'Recenseador do IBGE', detalhe: 'Censos do IBGE: ensino fundamental', grupo: 'outros' },
     { id: 'quimica', nome: 'Química' },
     { id: 'fisica', nome: 'Física' },
     { id: 'historia', nome: 'História' },
@@ -129,6 +131,10 @@ window.CATALOGO = {
       { id: 'fisquim', nome: 'Física e química da vida', materias: ['Física e química'] },
       { id: 'ensino', nome: 'Ensino de biologia', materias: ['Ensino de biologia'] },
       { id: 'pedagogicos', nome: 'Temas educacionais e pedagógicos', materias: ['Educação inclusiva', 'Didática e planejamento', 'Currículo de Pernambuco'] }
+    ],
+    recenseador: [
+      { id: 'censo', nome: 'Censo Agropecuário: conceitos', materias: ['Censo Agropecuário: conceitos e questionário'] },
+      { id: 'trabalho', nome: 'O trabalho do recenseador e o IBGE', materias: ['Trabalho do recenseador e o IBGE'] }
     ],
     biologo: [
       { id: 'vigilancia', nome: 'Vigilância em saúde e epidemiologia', materias: ['Vigilância em saúde e epidemiologia', 'Zoonoses e doenças infecciosas', 'Fauna sinantrópica'] },
@@ -318,6 +324,10 @@ window.CATALOGO = {
     { id: 'biologo-ecologia', arquivo: 'dados/biologo-ecologia.js', areas: ['biologo'] },
     { id: 'biologo-zoologia-botanica', arquivo: 'dados/biologo-zoologia-botanica.js', areas: ['biologo'] },
     { id: 'ineditas-legislacao-servidor', arquivo: 'dados/ineditas-legislacao-servidor.js', areas: '*' },
+    // IBGE 2026, Recenseador (Cesgranrio): Português e Matemática de nível fundamental e os conhecimentos técnicos
+    { id: 'ibge-portugues', arquivo: 'dados/ibge-portugues.js', areas: '*' },
+    { id: 'ibge-matematica', arquivo: 'dados/ibge-matematica.js', areas: '*' },
+    { id: 'ibge-tecnicos', arquivo: 'dados/ibge-tecnicos.js', areas: ['recenseador'] },
     // conhecimentos pedagógicos das específicas (Custódia/PE: 15 de 30), uma cópia por área de professor
     { id: 'ineditas-pedagogicos-igeduc', arquivo: 'dados/ineditas-pedagogicos-igeduc.js', areas: ['ciencias', 'educacao-fisica', 'pedagogia', 'geografia', 'historia', 'ingles', 'portugues', 'matematica', 'artes', 'ensino-religioso'] }
   ],
@@ -332,6 +342,7 @@ window.CATALOGO = {
     'custodia-2026',
     'sao-miguel-dos-milagres-2026',
     'ufpe-tae-2026',
+    'ibge-censo-agro-2026',
     'japaratinga-2025',
     'sao-jose-do-campestre-2025',
     'sao-jose-do-serido-2025',

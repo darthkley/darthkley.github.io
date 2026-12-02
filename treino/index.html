@@ -18,7 +18,7 @@ if (window.NO_NAVEGADOR) document.documentElement.classList.add('no-navegador');
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icone-192.png">
-<script>window.GIZ_VERSAO_WEB = "28/11/2026 · 5ef1084"; window.GIZ_FIREBASE = {"apiKey": "AIzaSyAJh0hzGgHPRrwXEkBdaadLUEv7qgzvU1A", "authDomain": "giz-e-gabarito.firebaseapp.com", "projectId": "giz-e-gabarito", "storageBucket": "giz-e-gabarito.firebasestorage.app", "messagingSenderId": "538781158823", "appId": "1:538781158823:web:733fd8bf9e1ad08c44ba82"};</script>
+<script>window.GIZ_VERSAO_WEB = "02/12/2026 · 255eeea"; window.GIZ_FIREBASE = {"apiKey": "AIzaSyAJh0hzGgHPRrwXEkBdaadLUEv7qgzvU1A", "authDomain": "giz-e-gabarito.firebaseapp.com", "projectId": "giz-e-gabarito", "storageBucket": "giz-e-gabarito.firebasestorage.app", "messagingSenderId": "538781158823", "appId": "1:538781158823:web:733fd8bf9e1ad08c44ba82"};</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -427,6 +427,8 @@ section { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .aba { flex: 1; min-width: 0; background: none; border: 0; border-radius: 9px; padding: 7px 4px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; line-height: 1.2; }
 .aba small { display: block; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .aba[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.abas-grupo { margin-bottom: 10px; }
+.abas-grupo .aba { font-size: 13.5px; padding: 9px 4px; }
 .concurso { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .concurso.marcado { border-color: var(--accent); background: var(--surface-2); }
 .concurso-sel { display: flex; flex-direction: column; gap: 3px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
@@ -633,7 +635,8 @@ html:not(.no-navegador) .so-web, html.no-navegador .so-app { display: none !impo
     </div>
     <button class="modo-card livre-tudo" id="btn-livre-tudo"><strong>Treino livre, sem foco</strong><span>Questões de todas as áreas e níveis, sem escolher nada. Dá para filtrar depois em "Trocar".</span></button>
     <div class="passo">
-      <b>1. Sua área</b>
+      <b>1. Sua área ou cargo</b>
+      <div class="abas abas-grupo" id="abas-grupo"></div>
       <div class="chips" id="chips-area"></div>
     </div>
     <div class="passo" id="passo-modo" hidden>
@@ -1024,6 +1027,12 @@ html:not(.no-navegador) .so-web, html.no-navegador .so-app { display: none !impo
   function nomesNiveis(l) {
     var n = l.map(function (x) { return NIVEL[x] ? NIVEL[x].curto : x; });
     return n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n.join('');
+  }
+  // grupos das áreas na escolha do foco: professor (licenciatura) e outros cargos (no catálogo, grupo: 'outros')
+  var GRUPOS_AREA = [['professor', 'Professor (licenciatura)'], ['outros', 'Outros cargos']];
+  function grupoDaArea(id) {
+    var a = CAT.areas.filter(function (x) { return x.id === id; })[0];
+    return a && a.grupo === 'outros' ? 'outros' : 'professor';
   }
   function focoValido(f) {
     if (!f || !AREAS[f.area]) return null;
@@ -1475,9 +1484,16 @@ html:not(.no-navegador) .so-web, html.no-navegador .so-app { display: none !impo
   }
   function renderFoco() {
     var r = rascunho;
-    $('chips-area').innerHTML = chip('area', '*', r.area === '*', AREAS['*'].nome, '') + CAT.areas.map(function (a) {
-      return chip('area', a.id, a.id === r.area, a.nome, temEspecificas(a.id) ? '' : 'em breve');
+    // duas abas: os cargos de professor (licenciatura) e os outros cargos (bacharelado, nível médio, censos...)
+    if (!r.grupo) r.grupo = r.area && r.area !== '*' ? grupoDaArea(r.area) : 'professor';
+    $('abas-grupo').innerHTML = GRUPOS_AREA.map(function (g) {
+      var n = CAT.areas.filter(function (a) { return grupoDaArea(a.id) === g[0]; }).length;
+      return '<button class="aba" data-grupo-area="' + g[0] + '" aria-pressed="' + (r.grupo === g[0]) + '">' + g[1] + '<small>' + plural(n, 'opção', 'opções') + '</small></button>';
     }).join('');
+    $('chips-area').innerHTML = (r.grupo === 'professor' ? chip('area', '*', r.area === '*', AREAS['*'].nome, '') : '') +
+      CAT.areas.filter(function (a) { return grupoDaArea(a.id) === r.grupo; }).map(function (a) {
+        return chip('area', a.id, a.id === r.area, a.nome, temEspecificas(a.id) ? '' : 'em breve');
+      }).join('');
     var temArea = !!r.area;
     $('passo-modo').hidden = !temArea;
     $('nota-foco').hidden = !temArea;
@@ -1555,6 +1571,16 @@ html:not(.no-navegador) .so-web, html.no-navegador .so-app { display: none !impo
     salvar();
     mostrarInicio();
   }
+  $('abas-grupo').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-grupo-area]');
+    if (!b) return;
+    var r = rascunho, g = b.getAttribute('data-grupo-area');
+    if (r.grupo === g) return;
+    r.grupo = g;
+    // a área escolhida fica para trás quando é da outra aba: a pessoa escolhe de novo
+    if (r.area && (r.area === '*' ? g !== 'professor' : grupoDaArea(r.area) !== g)) { r.area = null; r.concurso = null; r.aba = null; delete r.niveis; }
+    renderFoco();
+  });
   $('chips-area').addEventListener('click', function (e) {
     var b = e.target.closest('[data-area]');
     if (!b) return;
