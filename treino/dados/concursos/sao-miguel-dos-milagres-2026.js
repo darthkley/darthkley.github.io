@@ -13,6 +13,7 @@ registrarConcurso({
 "cargos": [{"id": "artes", "nome": "Professor de Artes", "area": "artes"}, {"id": "ciencias-biologicas", "nome": "Professor de Ciências Biológicas", "area": "ciencias"}, {"id": "educacao-fisica", "nome": "Professor de Educação Física", "area": "educacao-fisica"}, {"id": "ensino-religioso", "nome": "Professor de Ensino Religioso", "area": "ensino-religioso"}, {"id": "geografia", "nome": "Professor de Geografia", "area": "geografia"}, {"id": "historia", "nome": "Professor de História", "area": "historia"}, {"id": "ingles", "nome": "Professor de Língua Inglesa", "area": "ingles"}, {"id": "portugues", "nome": "Professor de Língua Portuguesa", "area": "portugues"}, {"id": "matematica", "nome": "Professor de Matemática", "area": "matematica"}, {"id": "pedagogo", "nome": "Professor Pedagogo (Anos Iniciais)", "area": "pedagogia"}],
 "local": "São Miguel dos Milagres/AL",
 "link": "https://concursosinbraedem.org.br/",
+"apostilas": "https://www.gizegabarito.com.br/estudar/sao-miguel-dos-milagres-2026/",
 "inscricoes": {"inicio": "2026-11-23", "fim": "2026-12-23"},
 "prova": "2027-01-31",
 "duracao": 180,

@@ -12,6 +12,7 @@ registrarConcurso({
 "areas": ["ciencias", "educacao-fisica", "pedagogia", "geografia", "historia", "ingles", "portugues", "matematica", "artes"],
 "cargos": [{"id": "ciencias", "nome": "Professor de Ciências", "area": "ciencias"}, {"id": "educacao-fisica", "nome": "Professor de Educação Física", "area": "educacao-fisica"}, {"id": "infantil-anos-iniciais", "nome": "Professor de Educação Infantil e Anos Iniciais", "area": "pedagogia"}, {"id": "geografia", "nome": "Professor de Geografia", "area": "geografia"}, {"id": "historia", "nome": "Professor de História", "area": "historia"}, {"id": "ingles", "nome": "Professor de Língua Inglesa", "area": "ingles"}, {"id": "portugues", "nome": "Professor de Língua Portuguesa", "area": "portugues"}, {"id": "matematica", "nome": "Professor de Matemática", "area": "matematica"}, {"id": "musica", "nome": "Professor de Música", "area": "artes"}],
 "link": "https://igeduc.selecao.net.br/informacoes/192/",
+"apostilas": "https://www.gizegabarito.com.br/estudar/custodia-2026/",
 "inscricoes": {"inicio": "2026-11-18", "fim": "2026-12-18"},
 "prova": "2027-01-24",
 "discursiva": false,
