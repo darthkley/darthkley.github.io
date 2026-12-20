@@ -260,6 +260,11 @@ window.CATALOGO = {
     // legislação e história e geografia de Campo Alegre/AL: as questões têm local, então só aparecem no edital do município
     { id: 'legislacao-campo-alegre', arquivo: 'dados/legislacao-campo-alegre.js', areas: '*' },
     { id: 'historia-geografia-campo-alegre', arquivo: 'dados/historia-geografia-campo-alegre.js', areas: '*' },
+    // concursos previstos de Atalaia/AL (Lei 1.278/2026, FUNVAPI) e Coruripe/AL (Lei 1.730/2026): lei municipal e história/geografia com local, só no edital da cidade
+    { id: 'legislacao-atalaia', arquivo: 'dados/legislacao-atalaia.js', areas: '*' },
+    { id: 'historia-geografia-atalaia', arquivo: 'dados/historia-geografia-atalaia.js', areas: '*' },
+    { id: 'legislacao-coruripe', arquivo: 'dados/legislacao-coruripe.js', areas: '*' },
+    { id: 'historia-geografia-coruripe', arquivo: 'dados/historia-geografia-coruripe.js', areas: '*' },
     // simulados e apostila de terceiros: só para uso pessoal, sai da versão da Play Store
     { id: 'biologia', arquivo: 'dados/biologia.js', areas: ['biologia'] },
     // inéditas da SEE-PE (os "Para fixar" das apostilas e as escritas à parte), geradas por
@@ -335,6 +340,8 @@ window.CATALOGO = {
   concursos: [
     'seduc-al-2026',
     'campo-alegre-2026',
+    'atalaia-2026',
+    'coruripe-2026',
     'pao-de-acucar-2026',
     'jati-2026',
     'altos-2026',
